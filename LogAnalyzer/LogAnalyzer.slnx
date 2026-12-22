@@ -1,0 +1,19 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Элементы решения/">
+    <File Path="build.bat" />
+  </Folder>
+  <Project Path="LogAnalyzer.Core/LogAnalyzer.Core.vcxproj" Id="72103685-5c21-48c0-a11e-f965f8501d42" />
+  <Project Path="LogAnalyzer.Tests/LogAnalyzer.Tests.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="640a8237-10f8-4e2f-b1d0-e833ac063011">
+    <Platform Project="AnyCPU" />
+    <Build Project="false" />
+  </Project>
+  <Project Path="LogAnalyzer.UI/LogAnalyzer.UI.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="58c0f5b7-6cc5-4a4b-9ac0-db52561c9d57">
+    <Platform Project="AnyCPU" />
+    <Build Project="false" />
+  </Project>
+</Solution>
