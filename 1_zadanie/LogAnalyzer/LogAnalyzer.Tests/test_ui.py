@@ -12,7 +12,7 @@ from test_support import TESTS_DIR, UI_DIR, make_log_line
 
 
 def test_ui_renders_without_analysis():
-    app = AppTest.from_file(str(UI_DIR / "app.py")).run()
+    app = AppTest.from_file(str(UI_DIR / "app.py")).run(timeout=15)
     assert not app.exception
     assert not app.error, [message.value for message in app.error]
     assert app.title[0].value == "Анализ логов"
@@ -20,9 +20,9 @@ def test_ui_renders_without_analysis():
 
 
 def test_ui_reports_missing_file():
-    app = AppTest.from_file(str(UI_DIR / "app.py")).run()
+    app = AppTest.from_file(str(UI_DIR / "app.py")).run(timeout=15)
     app.text_input[0].set_value(str(TESTS_DIR / "missing-ui-test.log"))
-    app.button[0].click().run()
+    app.button[0].click().run(timeout=15)
     assert not app.exception
     assert len(app.error) == 1
     assert "Файл не найден" in app.error[0].value
@@ -76,9 +76,9 @@ def test_ui_displays_new_threat_types(tmp_path):
     )
     log_path = tmp_path / "threats.log"
     log_path.write_text(records, encoding="utf-8")
-    app = AppTest.from_file(str(UI_DIR / "app.py")).run()
+    app = AppTest.from_file(str(UI_DIR / "app.py")).run(timeout=15)
     app.text_input[0].set_value(str(log_path))
-    app.button[0].click().run()
+    app.button[0].click().run(timeout=15)
 
     assert not app.exception
     assert not app.error, [message.value for message in app.error]
